@@ -29,6 +29,9 @@ def get_eff_deg_factor(c_rate: float, factors) -> float:
     return factors[closest_key]
 
 
+
+
+
 if __name__ == "__main__":
     c_rate = 0.9
     bat = get_bat_deg_factor(c_rate)

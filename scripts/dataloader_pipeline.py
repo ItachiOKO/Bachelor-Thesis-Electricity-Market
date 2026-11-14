@@ -49,6 +49,7 @@ def create_dataframe(start_date, end_date, specific_aging_cost, debug=False):
 
     if PSEUDO_END_DATE:
      df_master = repeat_timeseries_until(df_master, PSEUDO_END_DATE)
+    df_master['day'] = (df_master.index.normalize() - df_master.index[0].normalize()).days + 1
     return df_master
 
 
@@ -87,4 +88,4 @@ if __name__ == "__main__":
     # to excel
 
     formated_df = convert_datetime_to_string(df)       
-    formated_df.to_excel("data/market price data.xlsx", index=True, sheet_name="Market Price Data")
+    formated_df.to_excel("market price data.xlsx", index=True, sheet_name="Market Price Data")

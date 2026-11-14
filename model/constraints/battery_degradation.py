@@ -10,13 +10,10 @@ from config_degradation import cap_deg_c_rate_factors, cycle_breakpoints, calcul
 def add_battery_degradation_constraints(model):
     factor_crate = get_bat_deg_factor(pyo.value(model.p_C_RATE), cap_deg_c_rate_factors) 
     def battery_capacity_rule(m, t):
-    
-        if t == m.T.first():
-            delta_rest_cap =  0
-        else:
-            delta_rest_cap = m.v_REST_CAPACITY_CYCLE[m.T.prev(t)] - m.v_REST_CAPACITY_CYCLE[t]
+        deg_cycle = (m.v_REST_CAPACITY_CYCLE[m.T.first()] - m.v_REST_CAPACITY_CYCLE[t]) * factor_crate
 
-        return m.v_BATTERY_CAPACITY[t] == m.v_REST_CAPACITY_CYCLE[t] + delta_rest_cap*factor_crate - m.p_DEGRADATION_CAL
+
+        return m.v_BATTERY_CAPACITY[t] == m.p_INITIAL_BATTERY_CAPACITY - deg_cycle 
     model.c_battery_capacity = pyo.Constraint(model.T, rule=battery_capacity_rule)
         
 
