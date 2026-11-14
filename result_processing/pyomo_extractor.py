@@ -43,7 +43,7 @@ def add_model_timeseries_results_to_df(template_df, models_by_year):
         CC.CYCLES_EQ_CUMSUM: lambda m, t: m.v_CYCLES_EQ_CUMSUM[t],
         CC.REST_CAPACITY_CYCLE:    lambda m, t: m.v_REST_CAPACITY_CYCLE[t],
         CC.BATTERY_CAPACITY: lambda m, t: m.v_BATTERY_CAPACITY[t],
-        CC.EFFICIENCY:       lambda m, t: m.v_EFFICIENCY_SYS[t],
+        CC.EFFICIENCY_SYS:       lambda m, t: m.v_EFFICIENCY_SYS[t],
         
 
         #Money
@@ -105,17 +105,22 @@ def add_model_atrs_results_to_df(models):
         CC.CYCLES_SRL_SUM: lambda m: pyo.value(sum(m.e_CYCLES_REAL_SRL[t] for t in m.T)),
         CC.BATTERY_CYCLES: lambda m: pyo.value(sum(m.v_CYCLES[t] for t in m.T)),
         CC.BATTERY_CYCLES_EQ: lambda m: pyo.value(sum(m.v_CYCLES_EQ[t] for t in m.T)),
+        
+        CC.REST_CAPACITY_CYCLE: lambda m: pyo.value(m.v_REST_CAPACITY_CYCLE[m.T.last()]),
+        CC.BATTERY_CAPACITY:    lambda m: pyo.value(m.v_BATTERY_CAPACITY[m.T.last()]),
+        CC.EFFICIENCY_SYS:      lambda m: pyo.value(m.v_EFFICIENCY_SYS[m.T.last()]),
 
     }
 
-    data = {}
-    for year, model in models.items():
-        data[year] = {name: fn(model) for name, fn in attrs.items()}
+    data = {period: {name: fn(model) for name, fn in attrs.items()}
+            for period, model in models.items()}
 
     df_attrs = pd.DataFrame.from_dict(data, orient='index')
-    df_attrs.index.name = 'Year'
-    
+    # Index ist jetzt DatetimeIndex (week_start). Gut für spätere Aggregation.
+    df_attrs.index = pd.to_datetime(df_attrs.index)  # idempotent
+    df_attrs.index.name = 'Week'
     return df_attrs
+
 
 
 

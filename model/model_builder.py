@@ -9,13 +9,14 @@ from model.objective import define_objective
 
 def solve_model(model):
     solver = pyo.SolverFactory('gurobi')
-    solver.options['Threads'] = 4
-    solver.options['MIPGap'] = 0.05  # 5% Optimalitätslücke akzeptieren
+    solver.options['Threads'] = 1
+    solver.options['MIPGap'] = 0.10  # 5% Optimalitätslücke akzeptieren
     solver.options.update({
-        'Heuristics': 0.2,     # mehr Startheuristik
-        'MIPFocus': 1,         # schneller Machbarkeit finden (oft hilfreich)
-        'Presolve': 2,         # aggressiver Presolve
-    })
+    'Heuristics': 0.2,     
+    'MIPFocus': 1,         
+    'Presolve': 2,         
+})
+
 
     #solver.options['TimeLimit'] = 10  # Zeitlimit (Sekunden)
     return solver.solve(model, tee=False)
