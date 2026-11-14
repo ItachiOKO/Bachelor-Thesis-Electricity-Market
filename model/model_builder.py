@@ -10,7 +10,7 @@ from model.objective import define_objective
 def solve_model(model):
     solver = pyo.SolverFactory('gurobi')
     solver.options['Threads'] = 1
-    solver.options['MIPGap'] = 0.10  # 5% Optimalitätslücke akzeptieren
+    solver.options['MIPGap'] = 0.10  # 10 % Optimalitätslücke akzeptieren
     solver.options.update({
     'Heuristics': 0.2,     
     'MIPFocus': 1,         
