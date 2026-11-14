@@ -27,6 +27,8 @@ class ColumnNamesClean:
     SRL_POWER_PRICE_NEG  = 'SRL Power Price Neg'
     SRL_NEG_WORK_CBMP   = 'SRL Work Price Neg'
     SRL_POS_WORK_CBMP   = 'SRL Work Price Pos'
+    SRL_NEG_WORK_DT     = 'dt_neg_s'
+    SRL_POS_WORK_DT     = 'dt_pos_s'
 
     #market/regelleistung
     BUY_VOL              = 'Buy Volume'
@@ -62,7 +64,7 @@ class ColumnNamesClean:
 
     REST_CAPACITY_CYCLE = 'Rest Capacity Cycle'
     BATTERY_CAPACITY   = 'Battery Capacity'
-    EFFICIENCY         = 'Efficiency'
+    EFFICIENCY_SYS         = 'Efficiency'
 
 
 

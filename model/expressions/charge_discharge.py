@@ -34,12 +34,9 @@ def define_charge_discharge_expr(model):
         expr=sum(model.e_PRL_DISCHARGE[t] for t in model.T)
     )
 
-
     def srl_neg_charge(m, t):
-        if m.p_SRL_WORK_PRICE_NEG[t] != 0:
-            return m.e_SRL_POWER_NEG[t] * 15/60 * m.p_INITIAL_EFFICIENCY # MW * 15 minutes/60 minutes
-        else:
-            return 0
+        return m.e_SRL_POWER_NEG[t] * m.p_SRL_WORK_DELTA_T_NEG[t] * m.p_INITIAL_EFFICIENCY # MW * 15 minutes/60 minutes
+        
     model.e_SRL_NEG_CHARGE = pyo.Expression(model.T, rule=srl_neg_charge)
     model.e_SRL_NEG_CHARGE_SUM = pyo.Expression(
         expr=sum(model.e_SRL_NEG_CHARGE[t] for t in model.T)
@@ -47,10 +44,8 @@ def define_charge_discharge_expr(model):
 
 
     def srl_pos_discharge(m, t):
-        if m.p_SRL_WORK_PRICE_POS[t] != 0:
-            return m.e_SRL_POWER_POS[t] * 15/60  / m.p_INITIAL_EFFICIENCY # MW * 15 minutes/60 minutes
-        else:
-            return 0
+        return m.e_SRL_POWER_POS[t] * m.p_SRL_WORK_DELTA_T_POS[t]  / m.p_INITIAL_EFFICIENCY # MW * 15 minutes/60 minutes
+
     model.e_SRL_POS_DISCHARGE = pyo.Expression(model.T, rule=srl_pos_discharge)
     model.e_SRL_POS_DISCHARGE_SUM = pyo.Expression(
         expr=sum(model.e_SRL_POS_DISCHARGE[t] for t in model.T)

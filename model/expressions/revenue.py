@@ -20,8 +20,8 @@ def define_revenue_expr(model):
     def rev_srl(model, t):
         rev_p_neg = model.e_SRL_POWER_NEG[t] * model.p_SRL_PRICE_NEG[t]
         rev_p_pos = model.e_SRL_POWER_POS[t] * model.p_SRL_PRICE_POS[t]
-        rev_w_neg = model.e_SRL_POWER_NEG[t] * -model.p_SRL_WORK_PRICE_NEG[t] * 1/4  # mwh/15min # negativer Preis --> Anbieter erhält Geld
-        rev_w_pos = model.e_SRL_POWER_POS[t] * model.p_SRL_WORK_PRICE_POS[t] * 1/4   # mwh/15min # positiver Preis --> Anbieter erhält Geld
+        rev_w_neg = model.e_SRL_POWER_NEG[t] * model.p_SRL_WORK_DELTA_T_NEG[t]  * -model.p_SRL_WORK_PRICE_NEG[t]  
+        rev_w_pos = model.e_SRL_POWER_POS[t] * model.p_SRL_WORK_DELTA_T_POS[t] * model.p_SRL_WORK_PRICE_POS[t] 
         return rev_p_neg + rev_p_pos + rev_w_neg + rev_w_pos
 
     model.e_REVENUE_SRL = pyo.Expression(model.T, rule=rev_srl)
