@@ -7,3 +7,8 @@ seaborn
 entsoe-py
 openpyxl
 xlsxwriter
+
+# nur für analysis/degradation
+scipy
+fatpack
+rainflow
