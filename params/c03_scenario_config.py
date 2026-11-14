@@ -1,0 +1,70 @@
+from pathlib import Path
+
+TITLE = "1/3C - 4.5*Huawei LUNA2000-2.0MWH-2H1"
+
+#Data Config
+START_DATE = "2023-01-01" #included
+END_DATE = "2025-01-01" #excluded
+PSEUDO_END_DATE = None #"2040-12-31 23:45:00+01:00"
+
+##Battery Hardware
+INITIAL_BATTERY_CAPACITY = 9.1395  #MWh
+SYSTEM_POWER = 3 #MW (1MW = 1MWh/1h) # AC Seitig
+LIFETIME_CYCLES = 6793  
+MAX_CHARGE_RATE = SYSTEM_POWER * (15/60)  # Max MWH pro 15min
+MAX_CYCLE_RATE = MAX_CHARGE_RATE / (2 * INITIAL_BATTERY_CAPACITY)  #pro 15min
+
+EFFICIENCY_BAT = 0.979 # einseitiger Wirkungsgrad (jeweils Lade- und Entladeverluste)
+EFFICIENCY_INVERTER = 0.9865
+EFFICIENCY_COOLING = 0.9801 # 2
+EFFICIENCY_TRANSFORMER = 0.99
+EFFICIENCY_DISTRIBUTION = 0.995 #Kabel etc.
+EFFICIENCY_REST = EFFICIENCY_INVERTER * EFFICIENCY_COOLING * EFFICIENCY_TRANSFORMER * EFFICIENCY_DISTRIBUTION
+EFFICIENCY_SYS = EFFICIENCY_BAT * EFFICIENCY_REST
+
+
+
+## Einmalige Investitionskosten (CAPEX)
+BATTERY_INVEST = 1485000   
+INVERTER_INVEST = 112125  
+
+AUX_TRAFO_INVEST = 15000
+ARRAY_MODULE_INVEST = 36225
+DC_REST_INVEST = AUX_TRAFO_INVEST + ARRAY_MODULE_INVEST
+
+TRANSFORMER_INVEST = 150000 
+FUNDAMENT_INVEST = 55500
+
+CONSTRUCTION_ALLOWANCE_INVEST = 50000 * SYSTEM_POWER  # € z.B. zwischen 50-100k€; Quelle Torsten Batterieinfos
+GRID_CONNECTION_INVEST = 50000  # geschätzt (Sicher 7479 für Transport)
+
+
+## Laufende Betriebskosten (OPEX, jährlich)
+
+INSURANCE_RATE = 0.01  # % der Investitionskosten (abzüglich CONSTRUCTION_ALLOWANCE_INVEST)
+OPEX_COST = 12000 * SYSTEM_POWER #pro Jahr #Technical Management + Maintenance + Repairs + Measurements + Accounting 
+
+## Taxes
+TAX_RATE = 0.20 # % 
+DEPRECIATION_YEARS = 10 #Abschreibungsdauer in Jahren
+
+
+#Regelleistungsmarkt Config PROFIT_FACTOR_SRL_POS = 1.5
+PROFIT_FACTOR_SRL_NEG = 6.0
+PROFIT_FACTOR_SRL_POS = 15.0 #Faktor für die positive Regelleistung
+
+#Märkte
+MARKET_SWITCH = 1
+PRL_SWITCH = 1
+SRL_SWITCH = 1
+
+#Cycles
+MAX_CYCLES_PER_DAY = 0 # 0 oder None keine Begrenzung
+
+
+
+
+
+
+
+
